@@ -1,29 +1,97 @@
-<!-- TODO 1: tambahkan deklarasi doctype di baris pertama, dan lang="id" di tag html -->
-<html>
+<!DOCTYPE html>
+<html lang="id">
 <head>
-  <!-- TODO 2: meta charset UTF-8, meta viewport, dan title "Profil NIM" -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil 124140044</title>
 </head>
 <body>
-  <!-- TODO 4 (tingkat 2): ganti div atas, menu, isi, dan bawah dengan elemen semantik -->
-  <div class="atas">
-    <div class="judul">Nama Kalian</div>
-    <div class="menu">
+  <header class="atas">
+    <h1 class="judul">Firman Luthfiansyah</h1>
+    <nav class="menu" aria-label="Menu utama">
       <a href="#profil">Profil</a>
       <a href="#jadwal">Jadwal</a>
       <a href="#daftar">Daftar UKM</a>
-    </div>
-  </div>
-  <div class="isi">
-    <div id="profil">
-      <!-- TODO 3: h2 "Tentang saya", satu paragraf, gambar foto.jpg dengan alt, tautan ke itera.ac.id (tab baru) -->
-    </div>
-    <div id="jadwal">
-      <!-- TODO 5 (tingkat 2): tabel jadwal dengan caption, baris judul th, dan 3 + (A mod 3) baris isi -->
-    </div>
-    <div id="daftar">
-      <!-- TODO 6 (tingkat 3): formulir pendaftaran UKM, setiap input punya label -->
-    </div>
-  </div>
-  <div class="bawah">Tahun 2026</div>
+    </nav>
+  </header>
+
+  <main class="isi">
+    <section id="profil">
+      <h2>Tentang saya</h2>
+      <img src="foto.png" alt="Foto Firman Luthfiansyah">
+      <p>Nama saya Firman Luthfiansyah, mahasiswa Teknik Informatika dengan NIM 124140044 dari kelas PAW RA. Saya sedang mempelajari dasar-dasar pengembangan aplikasi web, khususnya struktur dokumen HTML. Program studi saya dapat dilihat melalui situs <a href="https://itera.ac.id" target="_blank" rel="noopener noreferrer">ITERA</a>.</p>
+    </section>
+
+    <section id="jadwal">
+      <h2>Jadwal Kuliah</h2>
+      <table>
+        <caption>Jadwal kuliah Firman Luthfiansyah</caption>
+        <thead>
+          <tr>
+            <th scope="col">Hari</th>
+            <th scope="col">Jam</th>
+            <th scope="col">Mata kuliah</th>
+            <th scope="col">Ruang</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Senin</td>
+            <td>08.00 - 09.40</td>
+            <td>Pengembangan Aplikasi Web</td>
+            <td>Lab Komputer 1</td>
+          </tr>
+          <tr>
+            <td>Selasa</td>
+            <td>10.00 - 11.40</td>
+            <td>Basis Data</td>
+            <td>Ruang D-204</td>
+          </tr>
+          <tr>
+            <td>Rabu</td>
+            <td>13.00 - 14.40</td>
+            <td>Rekayasa Perangkat Lunak</td>
+            <td>Ruang C-103</td>
+          </tr>
+          <tr>
+            <td>Kamis</td>
+            <td>08.00 - 09.40</td>
+            <td>Algoritma dan Struktur Data</td>
+            <td>Ruang B-201</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="daftar">
+      <h2>Formulir Pendaftaran UKM</h2>
+      <form action="#" method="post">
+        <p>
+          <label for="nama">Nama lengkap</label>
+          <input type="text" id="nama" name="nama" value="Firman Luthfiansyah" required>
+        </p>
+        <p>
+          <label for="email">Email kampus</label>
+          <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+          <label for="angkatan">Angkatan</label>
+          <input type="number" id="angkatan" name="angkatan" min="2020" required>
+        </p>
+        <p>
+          <label for="ukm">UKM pilihan</label>
+          <select id="ukm" name="ukm" required>
+            <option value="">-- Pilih UKM --</option>
+            <option value="robotika">UKM Robotika</option>
+            <option value="olahraga">UKM Olahraga</option>
+            <option value="seni">UKM Seni</option>
+          </select>
+        </p>
+        <button type="submit">Kirim pendaftaran</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="bawah">Tahun 2026</footer>
 </body>
 </html>
