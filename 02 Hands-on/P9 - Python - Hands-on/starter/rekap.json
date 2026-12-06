@@ -1,0 +1,13 @@
+{
+  "mata_kuliah": [
+    "AI",
+    "BD",
+    "Jarkom",
+    "PAM",
+    "Pemweb"
+  ],
+  "jumlah_mahasiswa_per_prodi": {
+    "IF": 2,
+    "SI": 2
+  }
+}

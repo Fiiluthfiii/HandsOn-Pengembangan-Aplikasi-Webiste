@@ -1,9 +1,21 @@
-# TODO 1: fungsi huruf_dari(nilai: float) -> str; cetak untuk 70 + A dan 59 + B
-# TODO 1.2: cetak 1 sampai 10 + A yang habis dibagi 3 memakai range dengan langkah
+from olah import huruf_dari, ipk
 
-# TODO 2: terjemahkan perhitungan IPK dari JavaScript; tambah 1 + (B mod 3) mata kuliah
+# A dan B diambil dari NIM 124140044.
+A = 4
+B = 4
+
+print(f"Nilai {70 + A}: {huruf_dari(70 + A)}")
+print(f"Nilai {59 + B}: {huruf_dari(59 + B)}")
+
+kelipatan_tiga = list(range(3, 10 + A + 1, 3))
+print("Bilangan habis dibagi 3:", kelipatan_tiga)
+print("Jumlah bilangan:", len(kelipatan_tiga))
+
 khs = [
     {"nama": "Pemweb", "sks": 3, "huruf": "A"},
     {"nama": "PAM", "sks": 3, "huruf": "B"},
+    {"nama": "Basis Data", "sks": 3, "huruf": "A"},
+    {"nama": "Jaringan Komputer", "sks": 3, "huruf": "B"},
 ]
-nilai = [86, 54, 78, 91, 60]
+
+print(f"IPK latihan: {ipk(khs):.2f}")
