@@ -1,12 +1,91 @@
-/* TODO 2: variabel --utama: hsl(36 x A, 60%, 40%) di :root, lalu pakai untuk h1, h2, dan latar nav */
 :root {
+  --utama: hsl(144, 60%, 40%);
 }
 
 body {
   margin: 0;
-  /* TODO tingkat 1: Google Font dengan cadangan, ukuran dasar 1rem, line-height 1.6 */
+  background-color: #f4f8f7;
+  color: #263331;
+  font-family: "Nunito", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-/* TODO 3: menu tanpa garis bawah, hover berubah warna; baris genap tabel berlatar terang */
+header {
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-bottom: 4px solid var(--utama);
+}
 
-/* TODO 4: .kartu lebar tampil tepat 300px, padding (10 + B)px, border 2px, sudut 8px, jarak 12px */
+h1,
+h2 {
+  color: var(--utama);
+}
+
+nav {
+  padding: 0.75rem 1rem;
+  background-color: var(--utama);
+}
+
+nav a {
+  margin-right: 1rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #ffe08a;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+.penting {
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.6rem;
+  border: 1px solid #b8c9c4;
+  text-align: left;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #e4f1ed;
+}
+
+.kartu {
+  box-sizing: border-box;
+  width: 300px;
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 2px solid var(--utama);
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+footer {
+  padding: 1rem;
+  color: #ffffff;
+  background-color: var(--utama);
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --utama: hsl(144, 60%, 55%);
+  }
+}

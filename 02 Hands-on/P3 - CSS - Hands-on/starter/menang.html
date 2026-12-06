@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <title>Siapa menang?</title>
   <style>
+    :root { --utama: hsl(144, 60%, 40%); }
     p { color: blue; }
     .catatan { color: red; }
     #utama p { color: green; }
+    #utama p.catatan { color: var(--utama); }
     .kotak { width: 200px; padding: 20px; border: 5px solid #C8A848; margin: 10px; }
   </style>
 </head>
