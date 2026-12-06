@@ -14,16 +14,99 @@
   <main>
     <section id="daftar">
       <h2>Pendaftaran</h2>
-      <!-- TODO 3: formulir lengkap (lihat lembar soal 2.1); setiap kontrol punya label -->
+      <form action="#" method="post" enctype="multipart/form-data">
+        <p>
+          <label for="nama">Nama lengkap</label>
+          <input type="text" id="nama" name="nama" value="Firman Luthfiansyah" required>
+        </p>
+        <p>
+          <label for="nim">NIM</label>
+          <input type="text" id="nim" name="nim" value="124140044" pattern="[0-9]{9}" title="NIM harus terdiri dari 9 angka" required>
+        </p>
+        <p>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </p>
+        <fieldset>
+          <legend>Jenis lomba</legend>
+          <label><input type="radio" name="jenis_lomba" value="individu" required> Individu</label>
+          <label><input type="radio" name="jenis_lomba" value="tim"> Tim</label>
+        </fieldset>
+        <p>
+          <label for="kategori">Kategori lomba</label>
+          <select id="kategori" name="kategori" required>
+            <option value="">-- Pilih kategori --</option>
+            <optgroup label="Pemrograman">
+              <option value="web">Web development</option>
+              <option value="mobile">Mobile development</option>
+            </optgroup>
+            <optgroup label="Kreatif">
+              <option value="desain">Desain antarmuka</option>
+              <option value="multimedia">Multimedia</option>
+            </optgroup>
+          </select>
+        </p>
+        <fieldset>
+          <legend>Alat yang dibawa</legend>
+          <label><input type="checkbox" name="alat[]" value="laptop"> Laptop</label>
+          <label><input type="checkbox" name="alat[]" value="charger"> Charger</label>
+          <label><input type="checkbox" name="alat[]" value="mouse"> Mouse</label>
+        </fieldset>
+        <p>
+          <label for="tanggal_lahir">Tanggal lahir</label>
+          <input type="date" id="tanggal_lahir" name="tanggal_lahir" required>
+        </p>
+        <p>
+          <label for="ktm">Unggah KTM (PDF)</label>
+          <input type="file" id="ktm" name="ktm" accept="application/pdf" required>
+        </p>
+        <button type="submit">Daftar</button>
+      </form>
     </section>
     <section id="jadwal">
       <h2>Jadwal</h2>
-      <!-- TODO 1: tabel jadwal dengan caption, thead, tbody, rowspan, colspan -->
+      <table>
+        <caption>Jadwal Lomba Web HMIF 2026</caption>
+        <thead>
+          <tr>
+            <th scope="col" rowspan="2">Hari</th>
+            <th scope="col" rowspan="2">Waktu</th>
+            <th scope="col" colspan="2">Babak</th>
+          </tr>
+          <tr>
+            <th scope="col">Kegiatan</th>
+            <th scope="col">Tempat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2">Sabtu</td>
+            <td>08.00 - 09.00</td>
+            <td>Registrasi peserta</td>
+            <td>Aula ITERA</td>
+          </tr>
+          <tr>
+            <td>09.00 - 12.00</td>
+            <td>Penyisihan</td>
+            <td>Lab Komputer</td>
+          </tr>
+          <tr>
+            <td>Minggu</td>
+            <td>09.00 - 12.00</td>
+            <td>Final</td>
+            <td>Gedung Kuliah Umum</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </main>
   <footer>
-    <!-- Pengayaan: kontak panitia dengan h-card -->
-    Tahun 2026
+    <div class="h-card">
+      <span class="p-org">Panitia Lomba Web HMIF</span>
+      <span class="p-email">hmif@itera.ac.id</span>
+      <span class="p-tel">0721-123456</span>
+    </div>
+    <p>Tahun 2026</p>
   </footer>
 </body>
 </html>
