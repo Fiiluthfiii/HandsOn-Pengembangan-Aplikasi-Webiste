@@ -5,6 +5,7 @@ import KartuMatkul from "../components/KartuMatkul";
 import { useKrs } from "../context/KrsContext";
 
 const BATAS_SKS = 24;
+const API_URL = "http://localhost:8000";
 
 export default function Beranda() {
   const [matkul, setMatkul] = useState([]);
@@ -12,7 +13,7 @@ export default function Beranda() {
   const { pilihan, total, dispatch } = useKrs();
 
   useEffect(() => {
-    fetch("/matkul.json")
+    fetch(`${API_URL}/matkul`)
       .then((response) => {
         if (!response.ok) throw new Error("Gagal mengambil data");
         return response.json();

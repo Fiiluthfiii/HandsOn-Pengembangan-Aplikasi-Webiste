@@ -4,16 +4,21 @@ import { useEffect, useState } from "react";
 import { useKrs } from "../../context/KrsContext";
 
 const kosong = { kode: "", nama: "", sks: "" };
+const API_URL = "http://localhost:8000";
 
 export default function HalamanKrs() {
   const [matkul, setMatkul] = useState([]);
   const [form, setForm] = useState(kosong);
   const [error, setError] = useState({});
+  const [pesan, setPesan] = useState("");
   const { pilihan, dispatch } = useKrs();
 
   useEffect(() => {
-    fetch("/matkul.json")
-      .then((response) => response.json())
+    fetch(`${API_URL}/matkul`)
+      .then((response) => {
+        if (!response.ok) throw new Error("Gagal mengambil data");
+        return response.json();
+      })
       .then(setMatkul)
       .catch(() => setMatkul([]));
   }, []);
@@ -38,10 +43,41 @@ export default function HalamanKrs() {
     }
 
     const mataKuliahBaru = { ...form, sks: Number(form.sks) };
-    setMatkul([...matkul, mataKuliahBaru]);
-    dispatch({ type: "TAMBAH", payload: mataKuliahBaru });
-    setForm(kosong);
-    setError({});
+    setPesan("Mengirim data...");
+    fetch(`${API_URL}/matkul`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Kunci": "rahasia-124140044",
+      },
+      body: JSON.stringify(mataKuliahBaru),
+    })
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const detail = Array.isArray(data.detail) ? data.detail : [];
+          const detailError = {};
+          detail.forEach((item) => {
+            const field = item.loc?.[1];
+            if (field) detailError[field] = item.msg;
+          });
+          throw Object.assign(new Error(data.detail || "Gagal menyimpan data"), {
+            fieldErrors: detailError,
+          });
+        }
+        return data;
+      })
+      .then((data) => {
+        setMatkul((daftar) => [...daftar, data]);
+        dispatch({ type: "TAMBAH", payload: data });
+        setForm(kosong);
+        setError({});
+        setPesan("Mata kuliah berhasil ditambahkan.");
+      })
+      .catch((requestError) => {
+        setError({ ...requestError.fieldErrors, umum: requestError.message });
+        setPesan("");
+      });
   }
 
   return (
@@ -60,6 +96,8 @@ export default function HalamanKrs() {
         </tbody>
       </table>
       <h2>Tambah mata kuliah</h2>
+      {pesan && <p role="status">{pesan}</p>}
+      {error.umum && <p role="alert">{error.umum}</p>}
       <form onSubmit={tambah} noValidate>
         <div className="form-row">
           <label htmlFor="kode">Kode</label>
