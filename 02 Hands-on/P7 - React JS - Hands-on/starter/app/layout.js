@@ -13,7 +13,8 @@ export default function RootLayout({ children }) {
             <strong>KRS PAW RA</strong>
             <span>
               <Link href="/">Mata Kuliah</Link>{" | "}
-              <Link href="/krs">KRS</Link>{" | Total SKS: "}
+              <Link href="/krs">KRS</Link>{" | "}
+              <Link href="/ringkas">Ringkas AI</Link>{" | Total SKS: "}
               <TotalSks />
             </span>
           </nav>
