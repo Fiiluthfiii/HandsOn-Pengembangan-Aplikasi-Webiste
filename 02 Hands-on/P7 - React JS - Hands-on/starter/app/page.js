@@ -19,7 +19,13 @@ export default function Beranda() {
         return response.json();
       })
       .then((data) => {
-        setMatkul(data.slice(0, 4));
+        const semester3 = [
+  "IF25-22018",
+  "IF25-12006",
+  "IF25-12005",
+];
+
+setMatkul(data.filter((item) => semester3.includes(item.kode)));
         setStatus("");
       })
       .catch(() => setStatus("Gagal memuat mata kuliah. Coba lagi."));

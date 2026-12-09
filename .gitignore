@@ -5,3 +5,9 @@ RPS_MK_IF25-22014.pdf
 .DS_Store
 **/.next/
 **/node_modules/
+.env
+.venv/
+__pycache__/
+02 Hands-on/app/backend/.env
+02 Hands-on/app/backend/__pycache__/
+02 Hands-on/app/backend/.pytest_cache/
